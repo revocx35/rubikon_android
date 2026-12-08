@@ -47,9 +47,11 @@ sits across the crease. Compact keeps one column with a bottom bar and a back ar
 
 ## Branding
 
-The mark is the bridge glyph from the web UI, kept as a transparent PNG: `ic_launcher_foreground` (55 % of the
-tile, inside the safe zone), `ic_launcher_monochrome` (white, for themed icons) and a transparent background
-layer, so the launcher composes the tile itself. `brand_logo.png` is the same glyph for the in-app marks.
+The mark is the glyph from the web UI's own logo (wordmark cropped off, `#1a1a1a` cleared, its own red kept),
+as a transparent PNG. The launcher icons are **legacy** `mipmap-*/ic_launcher.png` with alpha at 74 % of the
+tile: an adaptive icon would be correct shape-wise but its `<background>` layer is always opaque (the
+framework fills it black), which is exactly the transparency the owner wants. `brand_logo.png` is the same
+glyph for the in-app marks.
 
 ## Security
 

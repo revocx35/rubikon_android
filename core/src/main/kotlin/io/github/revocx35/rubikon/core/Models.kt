@@ -147,6 +147,7 @@ data class Homework(
     val canFinish: Boolean get() = (state == "ready" || state == "uploaded") && hasFinished
     val canDraft: Boolean get() = has_pdf && coursework_id.isNotEmpty() && state != "cancelled"
     val canCancel: Boolean get() = state != "finished" && state != "cancelled"
+    val canReopen: Boolean get() = state == "cancelled"
 
     private companion object {
         val CHANGEABLE = setOf("submitted", "reviewing", "revise", "ready", "uploaded", "revision_requested")

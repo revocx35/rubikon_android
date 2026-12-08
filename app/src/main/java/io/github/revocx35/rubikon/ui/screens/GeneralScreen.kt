@@ -293,6 +293,8 @@ fun HomeworkDetailPane(ctrl: AppController, homeworkId: String?, onBack: (() -> 
                 if (hw.canFinish) Button("Mark finished", { act("finish") { ctrl.finish(homeworkId) } },
                     style = BtnStyle.Primary, block = true, busy = busy == "finish")
             }
+            if (hw.canReopen) Button("Put back in found", { act("reopen") { ctrl.reopenHomework(homeworkId) } },
+                style = BtnStyle.Primary, block = true, busy = busy == "reopen", icon = RubikonIcons.refresh)
             if (hw.canCancel) Button("Cancel entry", { act("cancel") { ctrl.cancelHomework(homeworkId) } }, style = BtnStyle.Ghost, block = true, busy = busy == "cancel")
         }
 

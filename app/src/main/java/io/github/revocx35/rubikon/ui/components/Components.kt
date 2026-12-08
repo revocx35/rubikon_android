@@ -91,9 +91,7 @@ fun BrandMark(size: Dp = 34.dp, corner: Dp = 10.dp, modifier: Modifier = Modifie
     Image(
         painter = painterResource(R.drawable.brand_logo),
         contentDescription = "Rubikon",
-        modifier = modifier
-            .size(size)
-            .clip(RoundedCornerShape(corner)),
+        modifier = modifier.size(size),
     )
 }
 

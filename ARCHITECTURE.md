@@ -45,6 +45,12 @@ splits only when wide enough (or medium with the setting on), places the break o
 and stacks on a horizontal one. `FoldSplit` computes the left pane width from the hinge centre so no control
 sits across the crease. Compact keeps one column with a bottom bar and a back arrow on the detail page.
 
+## Branding
+
+The mark is the bridge glyph from the web UI, kept as a transparent PNG: `ic_launcher_foreground` (55 % of the
+tile, inside the safe zone), `ic_launcher_monochrome` (white, for themed icons) and a transparent background
+layer, so the launcher composes the tile itself. `brand_logo.png` is the same glyph for the in-app marks.
+
 ## Security
 
 - The session cookie and authentik tokens are AES-256-GCM encrypted with a non-exportable Keystore key, in

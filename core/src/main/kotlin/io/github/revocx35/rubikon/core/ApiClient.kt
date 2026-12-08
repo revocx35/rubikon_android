@@ -246,6 +246,8 @@ class ApiClient(baseClient: OkHttpClient, val baseUrl: HttpUrl) {
 
     suspend fun cancelHomework(id: String): HomeworkOne = send("POST", "/api/homework/$id/cancel", Ok())
 
+    suspend fun reopenHomework(id: String): HomeworkOne = send("POST", "/api/homework/$id/reopen", Ok())
+
     suspend fun requestChanges(id: String, note: String): HomeworkOne =
         send("POST", "/api/homework/$id/request-changes", NoteRequest(note))
 

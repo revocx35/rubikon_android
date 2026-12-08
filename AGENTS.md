@@ -24,7 +24,11 @@ Guidance for anyone (human or agent) changing this repo. It is the phone client 
    device reports one. Keep `resizeableActivity` and the `configChanges` list — without them the activity is
    recreated mid-fold.
 9. **FLAG_SECURE stays on by default.** New screens carry no screenshot exception.
-10. **The tokens and the palette are the web UI's.** `--brand-a/b/c` (red/orange), `#1a1a1a` mark tile, the
+10. **The mark is the web UI's bridge glyph, transparent.** The launcher icon is an adaptive icon whose
+    foreground and monochrome layers are the glyph on transparency with a transparent background, so the
+    launcher can show the wallpaper or its own tint through it; the in-app mark draws the same transparent
+    drawable with no tile. Never re-add a coloured box behind it.
+11. **The tokens and the palette are the web UI's.** `--brand-a/b/c` (red/orange), `#1a1a1a` mark tile, the
     RUBIKON logo for every icon. Do not introduce a second hue.
 
 ## Layout

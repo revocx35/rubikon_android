@@ -369,6 +369,7 @@ class AppController(private val graph: AppGraph) {
     suspend fun review(id: String) = updateHomework { reviewHomework(id) }
     suspend fun finish(id: String) = updateHomework { finishHomework(id) }
     suspend fun cancelHomework(id: String) = updateHomework { cancelHomework(id) }
+    suspend fun reopenHomework(id: String) = updateHomework { reopenHomework(id) }
     suspend fun requestChanges(id: String, note: String) = updateHomework { requestChanges(id, note) }
     suspend fun uploadDraft(id: String) = updateHomework { uploadDraft(id) }
 

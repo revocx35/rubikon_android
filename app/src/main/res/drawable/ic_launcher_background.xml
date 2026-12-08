@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transparent so a "clear icon" launcher theme lets the wallpaper through; an adaptive background is
+     otherwise filled opaque, which is why the legacy PNG route was tried first. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@android:color/transparent" />
+</shape>

@@ -48,10 +48,11 @@ sits across the crease. Compact keeps one column with a bottom bar and a back ar
 ## Branding
 
 The mark is the glyph from the web UI's own logo (wordmark cropped off, `#1a1a1a` cleared, its own red kept),
-as a transparent PNG. The launcher icons are **legacy** `mipmap-*/ic_launcher.png` with alpha at 74 % of the
-tile: an adaptive icon would be correct shape-wise but its `<background>` layer is always opaque (the
-framework fills it black), which is exactly the transparency the owner wants. `brand_logo.png` is the same
-glyph for the in-app marks.
+as a transparent PNG. The launcher icon is **adaptive** with a transparent `<background>` shape, the glyph as
+`<foreground>` and the same glyph in white as `<monochrome>`: the owner's launcher runs an icon-colour pack
+that re-tints adaptive icons (some apps come out red, some grey, some clear), and a legacy PNG icon is
+excluded from it and wrapped in a white tile. Without such a pack the framework fills the transparent
+background opaque black — that is expected. `brand_logo.png` is the same glyph for the in-app marks.
 
 ## Security
 

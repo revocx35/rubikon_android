@@ -24,12 +24,13 @@ Guidance for anyone (human or agent) changing this repo. It is the phone client 
    device reports one. Keep `resizeableActivity` and the `configChanges` list — without them the activity is
    recreated mid-fold.
 9. **FLAG_SECURE stays on by default.** New screens carry no screenshot exception.
-10. **The mark is the web UI's glyph, transparent, and the launcher icons are legacy PNGs.** Adaptive icons
-    cannot have a transparent background — the framework fills the `<background>` layer opaque black — so the
-    icon is plain `mipmap-*/ic_launcher.png` with alpha (walking the wallpaper through), not
-    `mipmap-anydpi-v26`. Keep the glyph at its own red `#F50100` (not the lighter `--brand-a`), at 74 % of
-    the tile with the rest transparent, and never add a plate behind it. The in-app mark is the same
-    transparent drawable with no box.
+10. **The mark is the web UI's glyph, its own red `#F50100`, and the icon is an adaptive one with a transparent
+    background.** The owner's launcher runs a "clear icons" theme that makes *adaptive* icons transparent; a
+    legacy PNG icon is excluded from it and gets wrapped in a white tile (that is why the plain `mipmap-*`
+    icons are not enough — they stay only as the pre-26 fallback). The framework fills a transparent adaptive
+    background opaque black when no clear theme is active, so judge the icon on the device, not the emulator.
+    Keep the glyph at 60 % of the tile with alpha, never a plate. The in-app mark is the same transparent
+    drawable with no box.
 11. **The tokens and the palette are the web UI's.** `--brand-a/b/c` (red/orange), `#1a1a1a` mark tile, the
     RUBIKON logo for every icon. Do not introduce a second hue.
 

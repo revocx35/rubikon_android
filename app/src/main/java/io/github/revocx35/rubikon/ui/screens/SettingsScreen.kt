@@ -105,7 +105,7 @@ fun SettingsScreen(ctrl: AppController) {
 
         item {
             Panel(title = "This phone") {
-                SwitchRow(secureScreen, { ctrl.setSecureScreen(it) }, "Screen privacy", description = "Blocks screenshots and app-switcher previews.")
+                SwitchRow(secureScreen, { ctrl.setSecureScreen(it) }, "Screen privacy", description = "Blocks screenshots and app-switcher previews. Off by default.")
                 SwitchRow(twoPane, { ctrl.setTwoPane(it) }, "List + detail on wide screens", description = "Uses both halves of an unfolded fold or a tablet.")
                 MutedText("Connected to ${ctrl.host().orEmpty()}.", style = RubikonType.tiny)
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

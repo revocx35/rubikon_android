@@ -16,9 +16,18 @@ import kotlinx.coroutines.flow.asStateFlow
 class Prefs(context: Context) {
     private val sp = context.getSharedPreferences("rubikon_prefs", Context.MODE_PRIVATE)
 
-    private val _secureScreen = MutableStateFlow(sp.getBoolean(KEY_SECURE_SCREEN, true))
+    // Off by default since 1.0.6. Earlier builds stored `true`, so the switch carries a "set by hand" flag:
+    // an unset install is forced off once, and from then on the owner's choice sticks.
+    private val _secureScreen = MutableStateFlow(
+        if (sp.getBoolean(KEY_SECURE_SCREEN_SET, false)) sp.getBoolean(KEY_SECURE_SCREEN, false) else false,
+    )
+    init {
+        if (!sp.getBoolean(KEY_SECURE_SCREEN_SET, false)) {
+            sp.edit().putBoolean(KEY_SECURE_SCREEN, false).putBoolean(KEY_SECURE_SCREEN_SET, true).apply()
+        }
+    }
 
-    /** FLAG_SECURE: no screenshots, screen recording or previews in the app switcher. On by default. */
+    /** FLAG_SECURE: no screenshots, screen recording or previews in the app switcher. Off by default. */
     val secureScreen: StateFlow<Boolean> = _secureScreen.asStateFlow()
 
     private val _serverUrl = MutableStateFlow(sp.getString(KEY_SERVER_URL, null))
@@ -39,7 +48,7 @@ class Prefs(context: Context) {
     }
 
     fun setSecureScreen(on: Boolean) {
-        sp.edit().putBoolean(KEY_SECURE_SCREEN, on).apply()
+        sp.edit().putBoolean(KEY_SECURE_SCREEN, on).putBoolean(KEY_SECURE_SCREEN_SET, true).apply()
         _secureScreen.value = on
     }
 
@@ -73,6 +82,7 @@ class Prefs(context: Context) {
         const val KEY_SERVER_URL = "server_url"
         const val KEY_ALLOW_HTTP = "allow_http"
         const val KEY_SECURE_SCREEN = "secure_screen"
+        const val KEY_SECURE_SCREEN_SET = "secure_screen_set"
         const val KEY_TWO_PANE = "two_pane"
         const val CERT_PREFIX = "certs:"
     }

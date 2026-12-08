@@ -23,7 +23,9 @@ Guidance for anyone (human or agent) changing this repo. It is the phone client 
    stack). Size class alone never forces a split on a phone; the hinge decides where the break goes when the
    device reports one. Keep `resizeableActivity` and the `configChanges` list — without them the activity is
    recreated mid-fold.
-9. **FLAG_SECURE stays on by default.** New screens carry no screenshot exception.
+9. **FLAG_SECURE is off by default** (owner, 1.0.6): the app is a remote control, not a bank, and screenshots
+   help. The Settings switch still turns it on; the stored choice wins (`secure_screen_set` marks a hand-set
+   value, so an upgrade from the on-by-default builds is forced off once).
 10. **The mark is the web UI's glyph, its own red `#F50100`, and the icon is an adaptive one with a transparent
     background.** The owner's launcher runs a "clear icons" theme that makes *adaptive* icons transparent; a
     legacy PNG icon is excluded from it and gets wrapped in a white tile (that is why the plain `mipmap-*`

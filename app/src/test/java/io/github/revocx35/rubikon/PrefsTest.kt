@@ -37,13 +37,27 @@ class PrefsTest {
     }
 
     @Test
-    fun defaultsArePrivateButTwoPaneOn() {
-        assertTrue("screen privacy is on by default", prefs.secureScreen.value)
+    fun screenPrivacyIsOffByDefaultAndTheSplitIsOn() {
+        assertFalse("screen privacy is off by default", prefs.secureScreen.value)
         assertTrue("wide screens split by default", prefs.twoPane.value)
-        prefs.setSecureScreen(false)
+        prefs.setSecureScreen(true)
         prefs.setTwoPane(false)
-        assertFalse(prefs.secureScreen.value)
+        assertTrue(prefs.secureScreen.value)
         assertFalse(prefs.twoPane.value)
+    }
+
+    @Test
+    fun anUpgradeFromTheOnByDefaultBuildIsForcedOffOnce() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        // What 1.0.5 and earlier left behind: true, with no "set by hand" marker.
+        context.getSharedPreferences("rubikon_prefs", Context.MODE_PRIVATE).edit()
+            .putBoolean("secure_screen", true).remove("secure_screen_set").commit()
+
+        assertFalse(Prefs(context).secureScreen.value)
+
+        // …and once the owner flips it, that choice sticks across restarts.
+        Prefs(context).setSecureScreen(true)
+        assertTrue(Prefs(context).secureScreen.value)
     }
 
     @Test

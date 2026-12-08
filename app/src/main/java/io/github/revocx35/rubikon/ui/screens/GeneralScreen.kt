@@ -73,7 +73,12 @@ fun GeneralListPane(ctrl: AppController, selected: String?, onSelect: (String) -
 
     val found = rows.filter { it.state == "discovered" }
     val queued = rows.filter { it.state == "queued" || it.state == "revision_requested" }
-    val submitted = rows.filter { it.state != "discovered" && it.state != "queued" && it.state != "revision_requested" }
+    val submitted = rows.filter {
+        it.state != "discovered" && it.state != "queued" &&
+            it.state != "revision_requested" && it.state != "finished" && it.state != "cancelled"
+    }
+    val done = rows.filter { it.state == "finished" || it.state == "cancelled" }
+    var showDone by rememberSaveable { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 14.dp)) {
         Row(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -105,6 +110,22 @@ fun GeneralListPane(ctrl: AppController, selected: String?, onSelect: (String) -
                 if (submitted.isNotEmpty()) {
                     item { SectionLabel("Submitted work") }
                     items(submitted, key = { it.id }) { hw -> HomeworkRow(hw, hw.id == selected) { onSelect(hw.id) } }
+                }
+                if (done.isNotEmpty()) {
+                    item {
+                        Row(
+                            Modifier.fillMaxWidth().clickable { showDone = !showDone }.padding(top = 10.dp, bottom = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            RubikonIcon(if (showDone) RubikonIcons.chevronDown else RubikonIcons.chevronDown, 14.dp, c.muted)
+                            Text("DONE", style = RubikonType.label, color = c.muted)
+                            MutedText("${done.size}", style = RubikonType.tiny)
+                        }
+                    }
+                    if (showDone) {
+                        items(done, key = { it.id }) { hw -> HomeworkRow(hw, hw.id == selected) { onSelect(hw.id) } }
+                    }
                 }
             }
         }

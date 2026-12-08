@@ -50,7 +50,7 @@ import io.github.revocx35.rubikon.ui.theme.RubikonType
 private data class TabItem(val tab: AppController.Tab, val label: String, val icon: ImageVector)
 
 private val TABS = listOf(
-    TabItem(AppController.Tab.JOBS, "Jobs", RubikonIcons.list),
+    TabItem(AppController.Tab.JOBS, "Edpuzzle", RubikonIcons.list),
     TabItem(AppController.Tab.GENERAL, "General", RubikonIcons.book),
     TabItem(AppController.Tab.SETTINGS, "Settings", RubikonIcons.gear),
 )

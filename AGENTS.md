@@ -68,5 +68,8 @@ that the detail starts right of the pane break; `wm size reset; wm density reset
 - Never add a class-selector-like hard-coded UI constant that duplicates a server state name.
 - Never turn the review gate into a client decision: `ready`/`revise` come from the server.
 - Never let "mark finished" be reachable without a file (`canFinish` needs `hasFinished`).
+- Keep `finished`/`cancelled` out of the submitted list: they belong in the collapsed **Done** section, which
+  starts closed and only opens on a tap. The server closes a drafted entry itself when Classroom reports the
+  work turned in — do not add a client-side finish for that.
 - Never commit `keystore.properties`, `local.properties` or an APK.
 - Never change the application id or the signing key: updates and F-Droid entries pin both.

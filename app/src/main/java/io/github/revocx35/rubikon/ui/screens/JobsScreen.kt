@@ -72,7 +72,7 @@ fun JobsListPane(ctrl: AppController, status: Status?, selected: String?, onSele
     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 14.dp)) {
         Row(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Jobs", style = RubikonType.pageTitle, color = c.text)
+                Text("Edpuzzle", style = RubikonType.pageTitle, color = c.text)
                 MutedText(if (status?.busy == true) "The container's Firefox is busy." else "The container's Firefox is idle.")
             }
             Button("New run", onNewJob, style = BtnStyle.Primary, tiny = true, icon = RubikonIcons.plus)
